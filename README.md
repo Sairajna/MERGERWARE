@@ -105,3 +105,4 @@ meteor test --once --driver-package meteortesting:mocha
   app disables dragging and shows a hint in that case.
 - **Validation** is shared: `imports/api/categories.js` is the single source of truth
   for valid categories, used by both the UI and the server-side `check()` calls.
+"# MERGERWARE" 
