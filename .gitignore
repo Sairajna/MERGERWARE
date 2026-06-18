@@ -1,0 +1,4 @@
+node_modules/
+.meteor/local/
+.DS_Store
+npm-debug.log

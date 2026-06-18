@@ -1,0 +1,68 @@
+<template name="App">
+  <div class="app">
+    <header class="app-header">
+      <h1>📝 Simple Todos</h1>
+      <p class="subtitle">Meteor.js + Blaze · categories &amp; drag-to-reorder</p>
+      {{#if incompleteCount}}
+        <span class="badge-count">{{incompleteCount}} left</span>
+      {{/if}}
+    </header>
+
+    <!-- Add-task form: text + category -->
+    <form class="task-form">
+      <input
+        type="text"
+        name="text"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+      />
+      <select name="category" class="category-select">
+        {{#each categories}}
+          <option value="{{this}}" selected="{{isDefaultCategory this}}">{{this}}</option>
+        {{/each}}
+      </select>
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filter-group">
+        <button
+          type="button"
+          class="filter-chip {{activeFilterClass 'all'}}"
+          data-category="all"
+        >All</button>
+        {{#each categories}}
+          <button
+            type="button"
+            class="filter-chip cat-{{lower this}} {{activeFilterClass this}}"
+            data-category="{{this}}"
+          >{{this}}</button>
+        {{/each}}
+      </div>
+
+      <label class="hide-done">
+        <input type="checkbox" name="hideCompleted" checked="{{hideCompleted}}" />
+        Hide completed
+      </label>
+    </div>
+
+    {{#if isDragDisabled}}
+      <p class="drag-hint">
+        Drag-to-reorder is available on the <strong>All</strong> view. Switch to
+        “All” to rearrange tasks.
+      </p>
+    {{/if}}
+
+    <!-- Task list -->
+    {{#if hasTasks}}
+      <ul class="tasks">
+        {{#each tasks}}
+          {{> Task}}
+        {{/each}}
+      </ul>
+    {{else}}
+      <p class="empty-state">Nothing here yet. Add a task above! 🎉</p>
+    {{/if}}
+  </div>
+</template>

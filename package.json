@@ -1,0 +1,24 @@
+{
+  "name": "simple-todos-blaze",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Meteor.js + Blaze to-do app with task categories and drag-and-drop reordering.",
+  "scripts": {
+    "start": "meteor run",
+    "test": "meteor test --once --driver-package meteortesting:mocha",
+    "test-app": "TEST_WATCH=1 meteor test --full-app --driver-package meteortesting:mocha",
+    "visualize": "meteor --production --extra-packages bundle-visualizer"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.26.0",
+    "meteor-node-stubs": "^1.2.12",
+    "sortablejs": "^1.15.6"
+  },
+  "meteor": {
+    "mainModule": {
+      "client": "client/main.js",
+      "server": "server/main.js"
+    },
+    "testModule": "tests/main.js"
+  }
+}
